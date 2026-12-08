@@ -1,0 +1,859 @@
+
+/* =========================================
+   AI TOOLS PAGE
+========================================= */
+
+.ai-tools-page {
+  background: transparent;
+  color: #ffffff;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: "Montserrat", sans-serif;
+}
+
+.ai-tools-page button,
+.ai-tools-page input,
+.ai-tools-page select,
+.ai-tools-page textarea {
+  font-family: inherit;
+}
+
+.ai-container {
+  width: min(1440px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+/* =========================================
+   MAIN AI TOOLS SECTION
+========================================= */
+
+.ai-tools-section {
+  padding: 90px 0 100px;
+  background: transparent;
+}
+
+.ai-tools-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(340px, 0.8fr);
+  align-items: start;
+  gap: 38px;
+}
+
+/* =========================================
+   LEFT SIDE HEADING
+========================================= */
+
+.ai-section-heading {
+  margin-bottom: 28px;
+}
+
+.ai-section-heading h2 {
+  font-size: clamp(29px, 3vw, 39px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  margin: 0 0 12px;
+}
+
+.ai-section-heading h2 span,
+.ai-form-top h2 span {
+  background: #26c9ef;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ai-section-heading > p {
+  color: #9296a5;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* =========================================
+   CATEGORY FILTER
+========================================= */
+
+.ai-category-filter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.ai-filter-btn {
+  padding: 10px 17px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.035);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ai-filter-btn:hover {
+  border-color: #29c7e8;
+  color: #ffffff;
+}
+
+.ai-filter-btn.active {
+  color: #071117;
+  background: #29c7e8;
+  border-color: transparent;
+}
+
+/* =========================================
+   AI TOOLS GRID
+========================================= */
+
+.ai-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.ai-tool-card {
+  min-width: 0;
+  padding: 19px 16px;
+  min-height: 205px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 15px;
+
+  background: linear-gradient(
+    145deg,
+    #171821,
+    #101117
+  );
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  animation: aiCardAppear 0.45s ease both;
+}
+
+@keyframes aiCardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ai-tool-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(41, 199, 232, 0.5);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================
+   TOOL TOP - LOGO + NAME + ARROW
+========================================= */
+
+.ai-tool-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+/* Logo and name in one row */
+
+.ai-tool-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  flex: 1;
+}
+
+/* =========================================
+   AI TOOL LOGO
+========================================= */
+
+.ai-tool-logo {
+  position: relative;
+  width: 57px;
+  height: 57px;
+  flex-shrink: 0;
+
+  border-radius: 13px;
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ai-tool-logo img {
+  width: 100%;
+  height: 100%;
+  padding: 9px;
+  box-sizing: border-box;
+  object-fit: contain;
+  display: block;
+}
+
+.ai-logo-fallback {
+  position: absolute;
+  inset: 0;
+
+  display: none;
+  place-items: center;
+
+  color: #10131d;
+
+  background: linear-gradient(
+    135deg,
+    #28c9ed,
+    #b27aff
+  );
+}
+
+/* =========================================
+   TOOL NAME BESIDE ICON
+========================================= */
+
+.ai-tool-name {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.4;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   TOOL ARROW
+========================================= */
+
+.ai-tool-arrow {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+
+  color: #9298a7;
+  transition: 0.2s ease;
+}
+
+.ai-tool-card:hover .ai-tool-arrow {
+  color: #27c9ed;
+  background: rgba(39, 201, 237, 0.12);
+}
+
+/* =========================================
+   TOOL DESCRIPTION
+========================================= */
+
+.ai-tool-info {
+  min-width: 0;
+}
+
+.ai-tool-info p {
+  color: #f1f2f5;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* =========================================
+   RIGHT SIDE - INQUIRY SIDEBAR
+========================================= */
+
+.ai-inquiry-sidebar {
+  position: sticky;
+  top: 100px;
+
+  /* Form moved slightly downward */
+  margin-top: 40px;
+
+  padding: 27px;
+  border-radius: 19px;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(127, 73, 206, 0.17),
+      transparent 35%
+    ),
+    linear-gradient(
+      145deg,
+      #181923,
+      #111219
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.11);
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+  box-sizing: border-box;
+}
+
+/* =========================================
+   FORM HEADING
+========================================= */
+
+.ai-form-top {
+  margin-bottom: 25px;
+}
+
+.ai-form-top h2 {
+  font-size: 27px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  margin: 0 0 10px;
+}
+
+/* =========================================
+   INQUIRY FORM
+========================================= */
+
+.ai-inquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ai-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ai-form-field label {
+  color: #d9dbe3;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ai-form-field input,
+.ai-form-field select,
+.ai-form-field textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  padding: 13px 14px;
+
+  color: #ffffff;
+  background: #101117;
+
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  outline: none;
+  border-radius: 9px;
+
+  font-size: 15px;
+
+  transition: border-color 0.2s ease;
+}
+
+.ai-form-field input {
+  height: 45px;
+}
+
+.ai-form-field input::placeholder,
+.ai-form-field textarea::placeholder {
+  color: #6d7280;
+}
+
+.ai-form-field select {
+  height: 45px;
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.ai-form-field select option {
+  background: #171821;
+  color: #ffffff;
+}
+
+.ai-form-field textarea {
+  resize: vertical;
+  min-height: 105px;
+  line-height: 1.6;
+}
+
+.ai-form-field input:focus,
+.ai-form-field select:focus,
+.ai-form-field textarea:focus {
+  border-color: #29c9ed;
+  box-shadow: 0 0 0 3px rgba(41, 201, 237, 0.07);
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.ai-submit-btn {
+  width: 100%;
+  height: 49px;
+
+  border: none;
+  border-radius: 9px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  color: #ffffff;
+  background: #07123e;
+
+  font-size: 15px;
+  font-weight: 800;
+
+  cursor: pointer;
+  transition: 0.25s ease;
+  margin-top: 3px;
+}
+
+.ai-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(39, 201, 237, 0.2);
+}
+
+/* =========================================
+   SUCCESS MESSAGE
+========================================= */
+
+.ai-form-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  padding: 12px;
+  border-radius: 9px;
+
+  color: #75e6a7;
+
+  background: rgba(48, 201, 123, 0.09);
+  border: 1px solid rgba(48, 201, 123, 0.2);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ai-form-success svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   PRIVACY MESSAGE
+========================================= */
+
+.ai-form-privacy {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+
+  color: #858997;
+  font-size: 10px;
+
+  margin-top: 3px;
+}
+
+/* =========================================
+   CALL NOW CARD
+========================================= */
+
+.ai-form-call {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  padding: 15px 12px;
+  margin-top: 23px;
+
+  border-radius: 11px;
+
+  border: 1px solid rgba(39, 201, 237, 0.2);
+  background: rgba(39, 201, 237, 0.055);
+}
+
+.ai-call-icon {
+  width: 39px;
+  height: 39px;
+
+  border-radius: 10px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  color: #28c9ed;
+  background: rgba(39, 201, 237, 0.12);
+}
+
+.ai-call-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+  flex: 1;
+}
+
+.ai-call-content span {
+  font-size: 8px;
+  font-weight: 800;
+  color: #858a99;
+  letter-spacing: 0.8px;
+}
+
+.ai-call-content strong {
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.ai-form-call > a {
+  width: 35px;
+  height: 35px;
+
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+
+  color: #071117;
+  background: #28c9ed;
+
+  border-radius: 9px;
+  text-decoration: none;
+
+  transition: 0.2s ease;
+}
+
+.ai-form-call > a:hover {
+  transform: translateY(-3px);
+  background: #ffffff;
+}
+
+/* =========================================
+   BOTTOM CTA
+========================================= */
+
+.ai-bottom-cta {
+  padding: 65px 0;
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ai-bottom-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.ai-bottom-content > div:first-child > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #29c9ed;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+
+  margin-bottom: 13px;
+}
+
+.ai-bottom-content h2 {
+  max-width: 650px;
+  color: #ffffff;
+
+  font-size: clamp(23px, 3vw, 34px);
+  font-weight: 800;
+  line-height: 1.35;
+
+  margin: 0 0 10px;
+}
+
+.ai-bottom-content p {
+  color: #f8f9fa;
+  font-size: 16px;
+  margin: 0;
+}
+
+.ai-bottom-buttons {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.ai-primary-btn,
+.ai-call-btn {
+  min-height: 50px;
+  padding: 0 23px;
+  border-radius: 10px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.ai-primary-btn {
+  border: 0;
+  color: #061017;
+
+  background: linear-gradient(
+    110deg,
+    #28c9ed,
+    #9b72ff
+  );
+
+  box-shadow: 0 8px 25px rgba(40, 201, 237, 0.15);
+}
+
+.ai-primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(40, 201, 237, 0.28);
+}
+
+.ai-call-btn {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.ai-call-btn:hover {
+  border-color: #27c9ed;
+  color: #27c9ed;
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   LAPTOP RESPONSIVE
+========================================= */
+
+@media (max-width: 1150px) {
+
+  .ai-tools-layout {
+    grid-template-columns:
+      minmax(0, 1.45fr)
+      minmax(310px, 0.85fr);
+
+    gap: 24px;
+  }
+
+  .ai-tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ai-inquiry-sidebar {
+    padding: 21px;
+    margin-top: 35px;
+  }
+
+  .ai-form-top h2 {
+    font-size: 24px;
+  }
+
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+
+  .ai-container {
+    width: calc(100% - 40px);
+  }
+
+  .ai-tools-section {
+    padding: 65px 0;
+  }
+
+  .ai-tools-layout {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .ai-tools-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ai-inquiry-sidebar {
+    position: relative;
+    top: auto;
+
+    margin-top: 0;
+
+    max-width: 600px;
+    width: 100%;
+
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ai-bottom-content {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .ai-container {
+    width: calc(100% - 32px);
+  }
+
+  .ai-tools-section {
+    padding: 55px 0;
+  }
+
+  .ai-section-heading h2 {
+    font-size: 29px;
+  }
+
+  .ai-section-heading > p {
+    font-size: 13px;
+  }
+
+  .ai-tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .ai-tool-card {
+    min-height: 165px;
+    padding: 14px 12px;
+  }
+
+  .ai-tool-logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 11px;
+  }
+
+  .ai-tool-brand {
+    gap: 9px;
+  }
+
+  .ai-tool-card-top {
+    margin-bottom: 17px;
+  }
+
+  .ai-tool-name {
+    font-size: 13px;
+  }
+
+  .ai-tool-info p {
+    font-size: 13px;
+  }
+
+  .ai-tool-arrow {
+    width: 25px;
+    height: 25px;
+  }
+
+  .ai-inquiry-sidebar {
+    padding: 20px 16px;
+  }
+
+  .ai-form-top h2 {
+    font-size: 25px;
+  }
+
+  .ai-bottom-cta {
+    padding: 48px 0;
+  }
+
+  .ai-bottom-buttons {
+    width: 100%;
+  }
+
+  .ai-bottom-buttons > * {
+    flex: 1;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+  .ai-tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-tool-card {
+    min-height: 145px;
+  }
+
+  .ai-tool-name {
+    font-size: 15px;
+  }
+
+  .ai-category-filter {
+    gap: 6px;
+  }
+
+  .ai-filter-btn {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ai-tools-page *,
+  .ai-tools-page *::before,
+  .ai-tools-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+}
